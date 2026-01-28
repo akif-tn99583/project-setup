@@ -1,0 +1,202 @@
+# Spring Boot Foundation - Dependencies Guide
+
+## 🎯 Spring Initializr Configuration
+
+### **Project Settings**
+- **Project:** Gradle - Groovy
+- **Language:** Java
+- **Spring Boot:** 3.2.x or latest stable
+- **Java:** 21
+- **Packaging:** Jar
+
+### **Required Dependencies**
+
+#### **Essential (Always Include)**
+```
+✅ Spring Web
+✅ Validation  
+✅ Spring Boot DevTools
+✅ Lombok
+✅ Spring Boot Actuator
+```
+
+#### **Optional (Include if needed)**
+```
+⚪ Spring Data JPA (if using database)
+⚪ H2 Database (for development)
+⚪ PostgreSQL Driver (for production database)
+⚪ Spring Security (if authentication needed)
+⚪ Spring Boot Test (included by default)
+```
+
+## 📦 Gradle Dependencies (build.gradle)
+
+```gradle
+dependencies {
+    // Essential
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    
+    // Optional - Include if using database
+    // implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // runtimeOnly 'com.h2database:h2' // Development
+    // runtimeOnly 'org.postgresql:postgresql' // Production
+    
+    // Optional - Include if using security
+    // implementation 'org.springframework.boot:spring-boot-starter-security'
+    // testImplementation 'org.springframework.security:spring-security-test'
+}
+```
+
+## 🚀 Advanced Dependencies (For Later)
+
+### **Logging & Monitoring**
+```gradle
+// Structured logging & correlation IDs (Spring Boot 3.4+)
+implementation 'io.micrometer:micrometer-tracing-bridge-brave'
+
+// Metrics
+implementation 'io.micrometer:micrometer-registry-prometheus'
+```
+
+### **Documentation**
+```gradle
+// OpenAPI/Swagger
+implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
+```
+
+### **Testing**
+```gradle
+// Test containers (for integration tests)
+testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+testImplementation 'org.testcontainers:junit-jupiter'
+testImplementation 'org.testcontainers:postgresql'
+```
+
+### **Caching**
+```gradle
+// Redis caching
+implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+implementation 'org.springframework.boot:spring-boot-starter-cache'
+```
+
+## ⚙️ Java Configuration
+
+### **gradle.properties**
+```properties
+# Java version
+org.gradle.java.home=/path/to/java-21
+
+# Build optimization
+org.gradle.parallel=true
+org.gradle.caching=true
+org.gradle.configureondemand=true
+```
+
+### **build.gradle (Java 21 setup)**
+```gradle
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.0'
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+```
+
+## 🔧 IDE Setup Tips
+
+### **IntelliJ IDEA**
+1. Enable annotation processing for Lombok
+2. Install Lombok plugin
+3. Set Project SDK to Java 21
+4. Enable auto-import for dependencies
+
+### **VS Code**
+1. Install "Extension Pack for Java"
+2. Install "Lombok Annotations Support"
+3. Configure Java runtime to Java 21
+
+### **Eclipse**
+1. Install Lombok (download lombok.jar and run)
+2. Set Java Build Path to Java 21
+3. Enable annotation processing
+
+## 📋 Dependency Verification
+
+After adding dependencies, verify with:
+
+```bash
+# Check Java version
+java --version
+
+# Check Gradle build
+./gradlew build --info
+
+# Check Spring Boot version
+./gradlew bootRun --info
+```
+
+## 🎯 Minimal vs Full Setup
+
+### **Minimal (Core Foundation)**
+- Spring Web
+- Validation
+- DevTools
+- Lombok
+- Actuator
+
+### **Full Development Setup**
+- All minimal dependencies
+- Spring Data JPA
+- H2 Database
+- Spring Security
+- Testing dependencies
+- Documentation tools
+
+## 🚨 Common Issues & Solutions
+
+### **Java 21 Issues**
+```bash
+# Set JAVA_HOME correctly
+export JAVA_HOME=/path/to/java-21
+
+# Verify Gradle uses correct Java
+./gradlew --version
+```
+
+### **Lombok Issues**
+```bash
+# If Lombok not working, rebuild project
+./gradlew clean build
+
+# Check annotation processing is enabled in IDE
+```
+
+### **Spring Boot Version**
+- Use latest stable 3.x version
+- Avoid milestone/snapshot versions for production
+- Check compatibility with Java 21
+
+---
+
+**✅ After configuring dependencies, run Stage 2 script to populate your project with code!**

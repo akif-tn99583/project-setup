@@ -1,0 +1,294 @@
+# Spring Boot Foundation Generator - Complete Instructions
+
+## 🎯 **Objective**
+Generate a clean, production-ready Spring Boot foundation that any team can use as a starting point. Focus on best practices, consistent response formats, and extensible design patterns.
+
+## 📋 **Commands for Implementation**
+- `PLAN_FIRST` - Show complete project structure before generating code
+- `INCREMENTAL` - Deliver in phases (4-5 files per response)
+- `EXPLAIN_EACH` - Provide detailed explanation for each component
+- `CONFIRM_BEFORE_NEXT` - Wait for approval before proceeding to next phase
+- `SHOW_EXAMPLES` - Include practical usage examples
+
+## 🛠️ **Technology Stack**
+- **Java 21** (Latest LTS)
+- **Gradle** (Build tool)
+- **Spring Boot 3.2+** (Java 21 compatible)
+- **Spring Boot Starters**: Web, Validation, Actuator, DevTools
+- **Lombok** (Boilerplate reduction)
+- **Logback** (Logging with structured JSON support)
+
+## 📁 **Project Structure (Domain-Agnostic)**
+
+```
+spring-boot-foundation/
+├── build.gradle                          # Modern Gradle with Java 21
+├── src/main/java/com/company/service/
+│   ├── config/                           # Configuration classes
+│   │   ├── CorsConfig.java              # CORS configuration
+│   │   ├── ActuatorConfig.java          # Health checks & metrics
+│   │   └── LoggingConfig.java           # Logging configuration
+│   │
+│   ├── controller/                       # REST controllers
+│   │   ├── BaseController.java          # Common response patterns
+│   │   ├── HealthController.java        # Health endpoints
+│   │   └── SampleController.java        # Example CRUD patterns
+│   │
+│   ├── service/                          # Business logic
+│   │   ├── SampleService.java           # Example service interface
+│   │   └── impl/
+│   │       └── SampleServiceImpl.java   # Example implementation
+│   │
+│   ├── model/                            # Data models
+│   │   ├── dto/                          # Data Transfer Objects
+│   │   │   ├── request/
+│   │   │   │   └── SampleRequest.java   # Example request DTO
+│   │   │   └── response/
+│   │   │       └── SampleResponse.java  # Example response DTO
+│   │   └── common/                       # Response models
+│   │       ├── ApiResponse.java          # Main response wrapper
+│   │       ├── ErrorResponse.java        # Error details
+│   │       ├── MetaData.java            # Request metadata
+│   │       └── RateLimit.java           # Rate limiting info
+│   │
+│   ├── exception/                        # Exception handling
+│   │   ├── BaseException.java           # Abstract base exception
+│   │   ├── ResourceNotFoundException.java # Resource not found
+│   │   ├── ValidationException.java      # Validation errors
+│   │   ├── BusinessException.java        # Business logic errors
+│   │   ├── UnauthorizedException.java    # Security errors
+│   │   └── handler/
+│   │       └── GlobalExceptionHandler.java # @ControllerAdvice
+│   │
+│   ├── util/                             # Generic utilities
+│   │   ├── ApiResponseUtil.java         # Response builder utility
+│   │   ├── ValidationUtil.java          # Generic validation
+│   │   └── DateTimeUtil.java            # Date/time utilities
+│   │
+│   ├── common/                           # Common components
+│   │   ├── enums/                        # Enums
+│   │   │   ├── InternalResponseStatus.java # SUCCESS, FAILED, ERROR, etc.
+│   │   │   ├── ErrorCategory.java        # VALIDATION, BUSINESS, TECHNICAL, SECURITY
+│   │   │   ├── ErrorLevel.java           # INFO, WARN, ERROR, FATAL
+│   │   │   └── ErrorType.java            # Error type classifications
+│   │   └── constants/
+│   │       ├── AppConstants.java         # Generic constants (extensible)
+│   │       └── ErrorMessages.java       # Generic error messages (extensible)
+│   │
+│   └── Application.java                  # Main Spring Boot application
+│
+├── src/main/resources/
+│   ├── application.yml                   # Base configuration
+│   ├── application-dev.yml              # Development profile
+│   ├── application-prod.yml             # Production profile
+│   └── logback-spring.xml              # Logging configuration
+│
+├── src/test/java/                        # Test structure mirrors main
+└── README.md                            # Setup and usage guide
+```
+
+## 🏗️ **Implementation Phases**
+
+### **Phase 1: Project Setup & Core Structure (5 files)**
+1. **build.gradle** - Modern Gradle setup with Java 21, Spring Boot 3.x
+2. **Application.java** - Main application class with essential annotations
+3. **application.yml** - Multi-environment configuration
+4. **AppConstants.java** - Extensible nested constants structure
+5. **README.md** - Quick start guide and customization instructions
+
+### **Phase 2: Response Framework (5 files)**
+6. **ApiResponse.java** - Generic response wrapper (use provided structure)
+7. **ErrorResponse.java** - Error details structure (use provided structure)  
+8. **MetaData.java** - Request metadata (use provided structure)
+9. **ApiResponseUtil.java** - Clean response builder utility
+10. **InternalResponseStatus + other enums** - Response status enums (use provided)
+
+### **Phase 3: Exception Handling (5 files)**
+11. **BaseException.java** - Abstract base exception with error codes
+12. **Custom Exception Classes** - ResourceNotFoundException, ValidationException, etc.
+13. **ErrorMessages.java** - Extensible error messages structure
+14. **GlobalExceptionHandler.java** - Clean @ControllerAdvice implementation
+15. **Validation utilities** - Generic validation helper methods
+
+### **Phase 4: Controllers & Examples (5 files)**
+16. **BaseController.java** - Common response building patterns
+17. **HealthController.java** - Health checks and system info
+18. **SampleController.java** - Example CRUD demonstrating all patterns
+19. **SampleService + Impl** - Example service layer
+20. **DTOs** - Request/Response DTO examples with validation
+
+### **Phase 5: Configuration & Documentation (5 files)**
+21. **CorsConfig.java** - CORS configuration for different environments
+22. **ActuatorConfig.java** - Health checks, metrics, custom endpoints
+23. **LoggingConfig.java** - Structured logging configuration
+24. **Test examples** - Unit test examples for each layer
+25. **Enhanced documentation** - API usage examples, customization guide
+
+## 🎨 **Design Principles**
+
+### **1. Clean ApiResponseUtil Design**
+```java
+// Simple, fluent, extensible
+ApiResponseUtil.success("Data retrieved", data)
+ApiResponseUtil.created("Resource created", resource)
+ApiResponseUtil.notFound("User", userId)
+ApiResponseUtil.validationError(fieldErrors)
+```
+
+### **2. Extensible Constants Pattern**
+```java
+public class AppConstants {
+    // Generic constants every project needs
+    public static class Http {
+        public static final String CORRELATION_ID = "X-Correlation-ID";
+        public static final String USER_ID = "X-User-ID";
+    }
+    
+    public static class Validation {
+        public static final int DEFAULT_MAX_LENGTH = 255;
+        public static final int MIN_PASSWORD_LENGTH = 8;
+    }
+    
+    public static class Cache {
+        public static final String DEFAULT_CACHE = "default-cache";
+        public static final int DEFAULT_TTL_MINUTES = 60;
+    }
+    
+    // Teams extend with their domain-specific constants:
+    // public static class YourDomain { ... }
+    // public static class Orders { ... }
+    // public static class Users { ... }
+}
+```
+
+### **3. Generic Error Messages Structure**
+```java
+public class ErrorMessages {
+    // Generic messages
+    public static final String INTERNAL_SERVER_ERROR = "An internal error occurred.";
+    public static final String VALIDATION_FAILED = "Validation failed.";
+    public static final String RESOURCE_NOT_FOUND = "Resource not found.";
+    
+    // Nested for domain-specific (teams extend)
+    public static class Validation {
+        public static final String EMAIL_INVALID = "Please provide a valid email.";
+        public static final String PHONE_INVALID = "Please provide a valid phone number.";
+    }
+    
+    // Teams add their own:
+    // public static class YourDomain { ... }
+}
+```
+
+### **4. Simplified Global Exception Handler**
+```java
+@ExceptionHandler(ResourceNotFoundException.class)
+public ResponseEntity<ApiResponse<Object>> handleNotFound(ResourceNotFoundException ex) {
+    return ResponseEntity.status(NOT_FOUND)
+        .body(ApiResponseUtil.notFound(ex.getEntityName(), ex.getIdentifier()));
+}
+```
+
+## 🚀 **Key Features to Include**
+
+### **Production Ready**
+- ✅ Health checks and metrics via Actuator
+- ✅ Environment-specific configurations (dev, prod)
+- ✅ Structured error handling with proper HTTP status codes
+- ✅ Input validation and sanitization
+- ✅ CORS configuration
+- ✅ Logging configuration ready for structured JSON
+
+### **Developer Friendly**
+- ✅ Hot reload with DevTools
+- ✅ Clear separation of concerns
+- ✅ Working examples for all patterns
+- ✅ Comprehensive documentation
+- ✅ IDE-friendly with Lombok
+
+### **Team Extensible**
+- ✅ Domain-agnostic foundation
+- ✅ Extensible constants structure
+- ✅ Pluggable validation rules
+- ✅ Customizable error handling
+- ✅ Easy to add new features
+
+## 📋 **Specific Requirements**
+
+### **Use Provided Response Structure**
+Must integrate with this exact response format:
+```java
+public class ApiResponse<T> {
+    private String status;      // InternalResponseStatus enum
+    private String message;
+    private T data;
+    private ErrorResponse errors;
+    private MetaData meta;
+}
+```
+
+### **Use Provided Enums**
+- InternalResponseStatus (SUCCESS, FAILED, ERROR, PENDING, PARTIAL_SUCCESS)
+- ErrorCategory (VALIDATION, BUSINESS, TECHNICAL, SECURITY)
+- ErrorLevel (INFO, WARN, ERROR, FATAL)
+- ErrorType (VALIDATION_ERROR, BUSINESS_ERROR, SYSTEM_ERROR, SECURITY_ERROR)
+
+### **Build Configuration**
+```gradle
+// Modern Gradle setup with:
+- Java 21 toolchain
+- Spring Boot 3.2+
+- Essential dependencies only (Web, Validation, Actuator, DevTools, Lombok)
+- Proper test configuration
+- Clean build structure
+```
+
+### **Configuration Files**
+- **application.yml** - Base configuration with profiles
+- **application-dev.yml** - Development settings (debug logging, H2, etc.)
+- **application-prod.yml** - Production settings (optimized logging, security headers)
+
+## 🎯 **Success Criteria**
+
+1. **Any team can use without modifications** - completely domain-agnostic
+2. **Consistent response format** across all APIs built on this foundation
+3. **Clean, maintainable code** following SOLID principles
+4. **Production-ready** with proper error handling, logging, monitoring
+5. **Extensible** - teams can easily add domain-specific features
+6. **Well-documented** - clear examples and usage patterns
+
+## 📝 **Example Usage After Generation**
+
+```java
+// Teams can immediately start using:
+@RestController
+@RequestMapping("/api/v1/orders")  // Domain-specific endpoint
+public class OrderController extends BaseController {
+    
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<Order>> getOrder(@PathVariable Long id) {
+        Order order = orderService.findById(id);
+        return success(order, "Order retrieved successfully");
+    }
+}
+
+// Extend constants for their domain:
+public static class Orders extends AppConstants {
+    public static final String PENDING_STATUS = "PENDING";
+    public static final String COMPLETED_STATUS = "COMPLETED";
+}
+```
+
+---
+
+## 🚀 **Start Implementation**
+
+**Begin with:** `PLAN_FIRST` to show the complete structure, then proceed with `INCREMENTAL` delivery in 5 phases.
+
+Each phase should include:
+- Complete, working code for all files
+- Detailed explanations of design decisions
+- Usage examples showing proper patterns
+- Integration points for team customization
+
+**Ready to generate a clean, production-ready Spring Boot foundation!**
